@@ -1,0 +1,280 @@
+:root {
+  --paper: #fff;
+  --ink: #1a1a1a;
+  --pencil: #666;
+  --pen: #1d3fbb;
+  /* uneven corners make a box look drawn by hand */
+  --hand-drawn: 255px 12px 225px 12px / 12px 225px 12px 255px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.375rem/1.5 'Patrick Hand', cursive;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vh, 5rem) 1.5rem 5rem;
+}
+
+h1,
+h2 {
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 {
+  margin: 0;
+  font-size: 3.5rem;
+}
+
+h2 {
+  margin: 3rem 0 0.5rem;
+  font-size: 1.75rem;
+}
+
+p {
+  margin: 0.5rem 0;
+}
+
+a {
+  color: var(--pen);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 3px;
+}
+
+/* home */
+
+.home header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.home h1 {
+  font-size: 5rem;
+}
+
+.stroke {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0 3rem;
+}
+
+.columns ol {
+  margin: 0;
+  padding-left: 1.75rem;
+}
+
+.columns li {
+  padding: 0.2rem 0;
+}
+
+.columns li::marker {
+  color: var(--pencil);
+}
+
+.columns li a:not(:hover) {
+  text-decoration: none;
+}
+
+/* project page */
+
+.project h1 {
+  margin-top: 1.5rem;
+}
+
+.tool {
+  margin-top: 2rem;
+}
+
+pre {
+  margin: 1rem 0;
+  overflow-x: auto;
+  font: 0.9375rem/1.6 ui-monospace, Consolas, Menlo, monospace;
+}
+
+/* on a wide screen the code can use the empty space on the right */
+@media (min-width: 70rem) {
+  main > pre {
+    width: 54rem;
+  }
+}
+
+.result {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 1.125rem;
+}
+
+.message {
+  color: var(--pencil);
+}
+
+.big {
+  margin: 1rem 0;
+  font-size: 2.25rem;
+  line-height: 1.25;
+}
+
+/* forms: inputs are a line on paper, buttons and long text are boxes */
+
+form {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: grid;
+  width: 100%;
+  color: var(--pencil);
+}
+
+input,
+select,
+textarea,
+button {
+  color: var(--ink);
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.1rem 0;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: none;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--hand-drawn);
+  background: none;
+  resize: vertical;
+}
+
+button {
+  padding: 0.1rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--hand-drawn);
+  background: none;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+button:disabled {
+  color: var(--pencil);
+  border-color: var(--pencil);
+  cursor: default;
+}
+
+button.small {
+  padding: 0;
+  border: 0;
+  color: var(--pencil);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+button.small:hover {
+  background: none;
+  color: var(--ink);
+}
+
+input[type='checkbox'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--pen);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* lists inside projects */
+
+.list {
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.3rem 0;
+  overflow-wrap: anywhere;
+}
+
+.list li > :first-child {
+  min-width: 0;
+  white-space: pre-wrap;
+}
+
+.list button {
+  flex: none;
+}
+
+.list label {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  color: var(--ink);
+}
+
+.done {
+  color: var(--pencil);
+  text-decoration: line-through;
+}
+
+/* typing test */
+
+.waiting {
+  color: var(--pencil);
+}
+
+.wrong {
+  color: var(--pen);
+  text-decoration: underline 3px;
+}
